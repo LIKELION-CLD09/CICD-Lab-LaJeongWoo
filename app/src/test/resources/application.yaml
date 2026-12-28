@@ -1,0 +1,30 @@
+# CI 및 로컬에서 .env 없이도 전체 컨텍스트·슬라이스 테스트가 동작하도록 테스트 전용 설정
+spring:
+  datasource:
+    url: jdbc:h2:mem:internal_reservation;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+
+server:
+  port: 0
+
+app:
+  version: v1-test
+  color: blue
+  jwt:
+    secret: test-jwt-secret-key-must-be-at-least-32-chars-long!!
+    access-token-duration: 1d
+    refresh-token-duration: 7d
+  storage:
+    s3:
+      endpoint: http://localhost:9000
+      region: ap-northeast-2
+      bucket: lab-uploads-test
+      access-key: test-access-key
+      secret-key: test-secret-key
+      path-style-access: true
