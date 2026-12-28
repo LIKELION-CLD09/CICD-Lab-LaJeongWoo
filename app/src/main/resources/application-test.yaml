@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:internal_reservation_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      jdbc:
+        time-zone: Asia/Seoul
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 0
+
+app:
+  version: test
+  color: blue
+
+  jwt:
+    secret: test-secret-key-for-jwt-signing-at-least-32-bytes
+    access-token-duration: 3600000
+    refresh-token-duration: 86400000
+
+  storage:
+    s3:
+      endpoint: http://localhost:9000
+      region: ap-northeast-2
+      bucket: test-uploads
+      access-key: test
+      secret-key: test
+      path-style-access: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
