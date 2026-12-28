@@ -1,0 +1,64 @@
+spring:
+  # 로컬 프로젝트 루트 .env 로드
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: internal_reservation
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      jdbc:
+        time-zone: Asia/Seoul
+      hibernate:
+        format_sql: true
+    # show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: ${SERVER_PORT}
+
+springdoc:
+  api-docs:
+    groups:
+      enabled: true
+  swagger-ui:
+    # 전체(default) 스펙 URL 숨김 -> 그룹 셀렉터만 표시
+    disable-swagger-default-url: true
+    urls-primary-name: user
+
+app:
+  version: ${APP_VERSION:v1}
+  color: ${APP_COLOR:blue}
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    access-token-duration: ${APP_JWT_ACCESS_TOKEN_DURATION}
+    refresh-token-duration: ${APP_JWT_REFRESH_TOKEN_DURATION}
+  storage:
+    s3:
+      endpoint: ${S3_ENDPOINT:http://localhost:9000}
+      region: ${S3_REGION:ap-northeast-2}
+      bucket: ${S3_BUCKET:lab-uploads}
+      access-key: ${S3_ACCESS_KEY:root}
+      secret-key: ${S3_SECRET_KEY:1234}
+      path-style-access: ${S3_PATH_STYLE:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

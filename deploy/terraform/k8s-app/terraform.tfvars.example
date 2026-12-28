@@ -1,0 +1,17 @@
+# 이 파일을 terraform.tfvars 로 복사 후, 실제 값으로 변경.
+
+postgres_db       = "YOUR_DB_NAME"
+postgres_user     = "YOUR_DB_USER"
+postgres_password = "YOUR_DB_PASSWORD"
+
+server_port = "YOUR_SERVER_PORT"
+
+app_jwt_secret                 = "YOUR_JWT_SECRET"
+app_jwt_access_token_duration  = "YOUR_JWT_ACCESS_TOKEN_DURATION"
+app_jwt_refresh_token_duration = "YOUR_JWT_REFRESH_TOKEN_DURATION"
+
+rustfs_access_key      = "YOUR_RUSTFS_ACCESS_KEY"
+rustfs_secret_key      = "YOUR_RUSTFS_SECRET_KEY"
+rustfs_address         = "YOUR_RUSTFS_ADDRESS"
+rustfs_console_address = "YOUR_RUSTFS_CONSOLE_ADDRESS"
+rustfs_console_enable  = "true"

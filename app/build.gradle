@@ -1,0 +1,109 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'la.owl'
+version = '0.0.1-SNAPSHOT'
+description = 'internal_reservation'
+
+// QueryDSL Q 타입 경로
+def querydslGeneratedDir = layout.buildDirectory.dir("generated/sources/annotationProcessor/java/main")
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            // QueryDSL Q 타입 경로 인식
+            srcDir querydslGeneratedDir
+        }
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // data jpa
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // QueryDSL (OpenFeign fork)
+    implementation("io.github.openfeign.querydsl:querydsl-jpa:7.1")
+    annotationProcessor("io.github.openfeign.querydsl:querydsl-apt:7.1:jpa")
+    annotationProcessor("jakarta.annotation:jakarta.annotation-api")
+    annotationProcessor("jakarta.persistence:jakarta.persistence-api")
+
+    // security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // web
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    // validator
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // swagger
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+    // UUID
+    implementation("com.github.f4b6a3:uuid-creator:5.3.7")
+
+    // Actuator
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+
+    // JWT
+    implementation("io.jsonwebtoken:jjwt-api:0.13.0")
+    implementation("io.jsonwebtoken:jjwt-impl:0.13.0")
+    implementation("io.jsonwebtoken:jjwt-jackson:0.13.0")
+
+    // lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // data models
+    implementation("org.apache.commons:commons-lang3:3.18.0")
+
+    // devtools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // AWS SDK v2
+    implementation("software.amazon.awssdk:s3:2.57.8")
+
+    // test
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// 자바 컴파일시, QueryDSL Q 타입 생성 처리
+tasks.named("compileJava", JavaCompile) {
+    options.generatedSourceOutputDirectory.set(querydslGeneratedDir.get().asFile)
+}
+
+// QueryDSL Q 타입 생성
+tasks.register('compileQuerydsl') {
+    group = 'build'
+    description = 'Generates QueryDSL'
+    dependsOn tasks.named('compileJava')
+}
