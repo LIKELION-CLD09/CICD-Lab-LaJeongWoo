@@ -55,3 +55,6 @@ docker-data/
 !*.tfvars.example
 crash.log
 .terraform.lock.hcl
+
+# private
+my-memo.txt
