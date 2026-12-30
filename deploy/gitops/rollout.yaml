@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: my-app
-          image: ghcr.io/likelion-cld09/cicd-lab-owl094:sha-da99667
+          image: ghcr.io/likelion-cld09/cicd-lab-LaJeongWoo:sha-da99667
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
