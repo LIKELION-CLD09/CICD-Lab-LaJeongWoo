@@ -24,7 +24,7 @@ spec:
             - until nc -z postgres 5432; do echo waiting for postgres; sleep 2; done
       containers:
         - name: my-app
-          image: ghcr.io/likelion-cld09/cicd-lab-lajeongwoo:sha-da99667
+          image: ghcr.io/likelion-cld09/cicd-lab-lajeongwoo:sha-b48663b
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
